@@ -1,0 +1,35 @@
+{
+  "entities": {
+    "ContactSubmission": {
+      "title": "Contact Submission",
+      "description": "Information submitted by caregivers or families through the contact form.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "The name of the person contacting the center."
+        },
+        "phone": {
+          "type": "string",
+          "description": "Contact phone number."
+        },
+        "message": {
+          "type": "string",
+          "description": "The user's message or inquiry."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp of when the submission was made."
+        }
+      },
+      "required": ["name", "phone", "message", "createdAt"]
+    }
+  },
+  "firestore": {
+    "contacts/{contactId}": {
+      "schema": "ContactSubmission",
+      "description": "Collection of contact form inquiries."
+    }
+  }
+}
