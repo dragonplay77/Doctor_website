@@ -1,47 +1,85 @@
+import { motion } from 'motion/react';
+import gallery1 from '../assets/images/gallery_1_1779013731214.png';
+import gallery2 from '../assets/images/gallery_2_1779013745820.png';
+import gallery3 from '../assets/images/gallery_3_1779013761008.png';
+import gallery4 from '../assets/images/gallery_4_1779013777804.png';
+import gallery5 from '../assets/images/gallery_5_1779013793655.png';
+import gallery6 from '../assets/images/gallery_6_1779013810275.png';
+
+const photos = [
+  {
+    url: gallery1,
+    caption: "Compassionate caregivers offering a helping hand."
+  },
+  {
+    url: gallery2,
+    caption: "Creative arts & crafts to keep minds engaged."
+  },
+  {
+    url: gallery3,
+    caption: "A joyful and active social community."
+  },
+  {
+    url: gallery4,
+    caption: "Group games and social gatherings."
+  },
+  {
+    url: gallery5,
+    caption: "Personalized medical attention and monitoring."
+  },
+  {
+    url: gallery6,
+    caption: "Nutritious meals provided in a warm setting."
+  }
+];
+
 export default function Gallery() {
-  const images = [
-    { url: "https://images.unsplash.com/photo-1544027993-37dbfe43562a?auto=format&fit=crop&q=80&w=800", title: "Joyful Activities" },
-    { url: "https://images.unsplash.com/photo-1516062423079-7ca13cdc7f5a?auto=format&fit=crop&q=80&w=800", title: "Social Interaction" },
-    { url: "https://images.unsplash.com/photo-1576765607924-3f7b8410a787?auto=format&fit=crop&q=80&w=800", title: "Professional Support" },
-    { url: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&q=80&w=800", title: "Clean Facility" },
-    { url: "https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?auto=format&fit=crop&q=80&w=800", title: "Medical Oversight" },
-    { url: "https://images.unsplash.com/photo-1491438590914-bc09fcaaf77a?auto=format&fit=crop&q=80&w=800", title: "Communal Dining" },
-    { url: "https://images.unsplash.com/photo-1571053748283-50e87eb26eb3?auto=format&fit=crop&q=80&w=800", title: "Morning Exercise" },
-    { url: "https://images.unsplash.com/photo-1513159446162-54eb8bdaa79b?auto=format&fit=crop&q=80&w=800", title: "Happy Gatherings" },
-    { url: "https://images.unsplash.com/photo-1540339832862-47455914d68b?auto=format&fit=crop&q=80&w=800", title: "Caregiver Support" }
-  ];
-
   return (
-    <div className="pt-24 bg-white min-h-screen font-light">
-      <section className="py-20 px-4 bg-brand-light">
-        <div className="max-w-7xl mx-auto text-center">
-          <h2 className="text-brand-primary text-sm font-bold uppercase tracking-[0.2em] mb-4">Gallery</h2>
-          <h1 className="text-4xl lg:text-5xl font-display text-slate-900 mb-6 tracking-tight">Glimpse Into Daily Life</h1>
-          <p className="text-slate-600 max-w-2xl mx-auto leading-relaxed">
-            Experience the vibrant, joyful, and safe environment we've cultivated for our participants.
-          </p>
+    <div className="py-20 bg-slate-50 min-h-screen">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl">
+        <div className="text-center mb-16">
+          <motion.h1 
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="text-4xl font-extrabold text-slate-900 tracking-tight sm:text-5xl"
+          >
+            Gallery
+          </motion.h1>
+          <motion.p 
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.1 }}
+            className="mt-6 text-xl text-slate-600 max-w-2xl mx-auto"
+          >
+            A glimpse into the daily life, activities, and supportive environment at Sadet Adult Day Care.
+          </motion.p>
         </div>
-      </section>
 
-      <section className="py-24 px-4 overflow-hidden">
-        <div className="max-w-7xl mx-auto">
-          <div className="columns-1 sm:columns-2 lg:columns-3 gap-8 space-y-8">
-            {images.map((img, i) => (
-              <div key={i} className="break-inside-avoid relative group rounded-[2rem] overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300">
-                <img 
-                  src={img.url} 
-                  alt={img.title} 
-                  className="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-110"
-                  referrerPolicy="no-referrer"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-8">
-                  <p className="text-white font-display text-xl font-semibold tracking-tight">{img.title}</p>
-                </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {photos.map((photo, i) => (
+            <motion.div
+              key={i}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: i * 0.1 }}
+              className="group relative rounded-2xl overflow-hidden aspect-square bg-slate-200"
+            >
+              <img
+                src={photo.url}
+                alt={photo.caption}
+                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                loading="lazy"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/20 to-transparent lg:opacity-0 lg:group-hover:opacity-100 transition-opacity duration-300 flex items-end">
+                <p className="p-6 text-white font-medium">
+                  {photo.caption}
+                </p>
               </div>
-            ))}
-          </div>
+            </motion.div>
+          ))}
         </div>
-      </section>
+      </div>
     </div>
   );
 }

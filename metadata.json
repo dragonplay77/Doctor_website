@@ -1,6 +1,6 @@
 {
-  "name": "CompassionCare Adult Day Health",
-  "description": "A professional and modern website for an adult day care center, focusing on trust, safety, and compassionate care for elderly and dependent adults.",
+  "name": "Sadet Adult Day Care",
+  "description": "Providing daytime care and supervision for adults while giving caregivers daytime relief and peace of mind.",
   "requestFramePermissions": [],
-  "majorCapabilities": []
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }
