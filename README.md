@@ -1,12 +1,18 @@
+# Sadet DayCare Website
 
+A modern, responsive website developed for Sadet DayCare to establish a professional online presence and make information easily accessible to parents and families.
 
-## Run Locally
+### Features
+- Responsive design (desktop and mobile)
+- Clean, user-friendly interface
+- Professional business presentation
+- Easy navigation
 
-**Prerequisites:**  Node.js
+### Technologies
+- Web development technologies
+- Firebase Hosting
 
+**Developer:** [SK]
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+*Developed as a real-world client project.*
+
